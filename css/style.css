@@ -16,7 +16,7 @@ jag ska  fixa griddet senare genom att skapa en grid inuti de bilder som ska var
     grid-template-areas: 
     "hd hd"
     "nav nav"
-    "img img2"
+    "img1 img2"
     "img3 img4"
     "ft ft";
 
@@ -30,12 +30,24 @@ jag ska  fixa griddet senare genom att skapa en grid inuti de bilder som ska var
     grid-area: hd;
     background-color: rgb(235, 104, 47);
 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    
+
 }
 
 
 .footer {
     grid-area: ft;
     background-color: rgb(235, 104, 47);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+
     
 }
 
@@ -81,34 +93,107 @@ jag ska  fixa griddet senare genom att skapa en grid inuti de bilder som ska var
 
 /* Stora bilder */
 
-.img, .img2, .img3, .img4 {
+.img1, .img2, .img3, .img4 {
 
-    border-radius: 10px;
+    border-radius: 20px;
 
     height: 300px;
     
 
 }
 
-.img {
-    grid-area: img;
-    background-color: rgb(88, 88, 88);
+.split-grid {
+    
+    display: grid;
+    grid-template-rows: 1fr;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+
+    "text-half img-half";
+    
+    margin-left: 20px;
+    
     
 }
 
+
+.split-grid2 {
+    
+    display: grid;
+    grid-template-rows: 1fr;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+
+    "text-half img-half";
+    
+    margin-right: 20px;
+    
+}
+
+.img-half {
+    grid-area: img-half;
+
+    background-color: rgb(232, 232, 232);
+
+    border-radius: 20px;
+    
+
+    min-height: 0; /* för att fixa att halvorna läcker på bottom när man zoomar */ 
+    
+
+}
+
+.text-half {
+    grid-area: text-half;
+
+    background-color: rgb(255, 255, 255);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    
+
+    padding: 20px 20px 30px 30px; 
+
+    border-radius: 20px;
+
+    min-height: 0;
+
+}
+
+
+.img1 { /* för left margin*/ 
+
+    grid-area: img1;
+    background-color: rgb(147, 147, 147);
+    
+    
+    
+    
+}
+
+
 .img2 {
     grid-area: img2;
-    background-color: rgb(88, 88, 88);
+    background-color: rgb(223, 223, 223);
+
+    margin-right: 20px;
 }
 
 .img3 {
     grid-area: img3;
-    background-color: rgb(88, 88, 88);
+    background-color: rgb(223, 223, 223);
+
+    margin-left: 20px;
 }
 
 .img4 {
     grid-area: img4;
-    background-color: rgb(88, 88, 88);
+    background-color: rgb(101, 101, 101);
+
+    
+    
 }
 
 
@@ -122,9 +207,11 @@ jag ska  fixa griddet senare genom att skapa en grid inuti de bilder som ska var
 
     display: grid;
     
-    grid-template-rows: 100px auto 100px;
+    grid-template-rows: 100px auto 100px auto 100px;
     grid-template-areas: 
     "hd"
+    "nav"
+    "title"
     "main"
     "ft";
     
@@ -139,44 +226,72 @@ jag ska  fixa griddet senare genom att skapa en grid inuti de bilder som ska var
     justify-content: center;
     flex-wrap: wrap;
 
+
+
     gap: 20px;
+
+
 
 
     
 }
 
 .card {
-    background-color: rgb(135, 47, 235);
+    background-color: rgb(255, 255, 255);
     width: 250px;
     height: 370px;
 
+    transition: transform .2s;
+    
+
     border-radius: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    
+    outline: solid 3px rgb(199, 119, 85);
+
 }
 
 .card-image {
 
-    background-color: rgb(113, 113, 113);
+    background-color: rgb(232, 232, 232);
 
     height: 200px;
+    width: 100%; /* för att fixa att bilden försvinner helt vid display: flex; används */ 
 
     margin-bottom: 50px;
 
     border-radius: 20px;
 
+    margin: 2px;
+    
+
     background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
 
 
 }
 
+.card:hover {
+    transform: scale(1.05);
+    transition: all 0.3s ease;
+
+}
+
+
 .sk1 {
-    background-image: url('../img/skateboard1.webp');
+    background-image: url('../img/sk1.png');
     border-radius: 20px;
 
 
 }
 
 .sk2 {
-    
+    background-image: url('../img/sk2.png');
 }
 
 .sk3 {
@@ -193,3 +308,105 @@ jag ska  fixa griddet senare genom att skapa en grid inuti de bilder som ska var
 
 
 /* Skate kultur sida */
+
+
+.kultur-grid {
+
+    display: grid;
+    grid-template-rows: 100px auto 100px 250px 250px 250px 100px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: 
+    "hd hd"
+    "nav nav" /* Lägg till nav */
+    "title title"
+    "sc1 ."
+    ". sc2"
+    "sc3 ."
+    "ft ft";
+
+    
+    gap: 20px;
+    
+}
+
+
+.page-title {
+
+    grid-area: title;
+    background-color: rgb(255, 255, 255);
+
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    border-radius: 20px;
+
+    margin-left: 50px;
+    margin-right: 50px;
+    
+
+    box-shadow: 0 0 15px 5px rgb(199, 119, 85);;
+    outline: solid 3px rgb(139, 71, 41);;
+}
+
+.section1  {
+    grid-area: sc1;
+    
+    margin-left: 100px;
+
+    
+
+}
+
+.section2 {
+    grid-area: sc2;
+    
+    
+    margin-right: 100px
+}
+
+.section3 {
+    grid-area: sc3;
+    
+    
+    margin-left: 100px
+}
+
+.sections {
+    
+    background-color: rgb(255, 255, 255);
+
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    border-radius: 20px;
+    box-shadow: 0px 0px 10px 5px grey; /* 3rd, 4th: blur, spread */ 
+
+
+    box-shadow: 0 0 15px 5px rgb(199, 119, 85);
+    outline: solid 3px rgb(199, 119, 85);;
+
+    padding: 20px 50px 10px 50px;
+
+
+
+}
+
+body {
+    background-color: rgb(255, 165, 126);
+
+}
+
+
+
+
+/* Använd detta för produktcardsen 
+transform: scale(1.05);
+
+transition: all 0.3s ease;
+
+transform: translate(0);
+transition: all 0.5s ease; */
