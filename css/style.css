@@ -86,9 +86,9 @@ header h1 {
     padding: 7px 5px 7px 5px;
 }
 
-footer h1 {
-    color: black;
-    border-radius: 20px;
+footer p {
+    color: rgb(0, 0, 0);
+
     
 
 }
@@ -127,7 +127,9 @@ footer h1 {
     background: rgb(235, 233, 47);
 
     border-radius: 4px;
-    padding: 10px
+    padding: 10px;
+
+    color: black;
 }
 
 
@@ -555,13 +557,3 @@ body {
 
 }
 
-
-
-
-/* Använd detta för produktcardsen 
-transform: scale(1.05);
-
-transition: all 0.3s ease;
-
-transform: translate(0);
-transition: all 0.5s ease; */
